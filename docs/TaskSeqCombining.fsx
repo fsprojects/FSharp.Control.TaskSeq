@@ -30,6 +30,7 @@ zip, zipWith, concat, slicing with take/skip/splitAt, chunking and windowing.
 
 *)
 
+open System.Threading.Tasks
 open FSharp.Control
 
 (**

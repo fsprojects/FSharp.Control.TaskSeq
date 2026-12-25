@@ -137,6 +137,18 @@ let sumAsync : Task<int> =
 
 (**
 
+`TaskSeq.foldWhile` folds only while a predicate on the current state and next element returns
+`true`. It stops enumerating as soon as the predicate returns `false`, and that element is not
+folded in. `TaskSeq.foldWhileAsync` takes an async predicate and folder:
+
+*)
+
+let sumUntilFive : Task<int> =
+    numbers
+    |> TaskSeq.foldWhile (fun acc _ -> acc < 5) (fun acc n -> acc + n) 0 // 6
+
+(**
+
 ---
 
 ## scan and scanAsync
@@ -181,6 +193,16 @@ let avg : Task<float> =
 
 let biggest : Task<int> = numbers |> TaskSeq.max
 let smallest : Task<int> = numbers |> TaskSeq.min
+
+(**
+
+`max` and `min` throw `ArgumentException` on an empty sequence. `tryMax` and `tryMin` return
+`None` instead:
+
+*)
+
+let maybeBiggest : Task<int option> = TaskSeq.empty<int> |> TaskSeq.tryMax // None
+let maybeSmallest : Task<int option> = numbers |> TaskSeq.tryMin // Some 1
 
 (**
 
