@@ -4,9 +4,49 @@
     "labelling_after": null,
     "investigation_after": null
   },
-  "issues": [],
-  "fixes": [],
-  "checks": [],
+  "issues": [
+    {
+      "number": 466,
+      "state": "commented",
+      "updated_at": "2026-12-25",
+      "note": "xperiandri chose ValueAsync variants; posted first-slice proposal, awaiting maintainer"
+    }
+  ],
+  "fixes": [
+    {
+      "issue": 141,
+      "pr": null,
+      "branch": "repo-assist/fix-issue-141-async-oftask-exceptions",
+      "status": "open",
+      "updated_at": "2026-12-25",
+      "note": "Draft PR for AggregateException unwrapping"
+    }
+  ],
+  "checks": [
+    {
+      "area": "docs",
+      "checked_at": "2026-12-25",
+      "result": "Draft PR on branch repo-assist/docs-trymax-foldwhile-choosev; fsdocs strict clean with it",
+      "follow_up": "Document ofChannel, toChannelAsync, tail, toIListAsync, ofTask*/ofAsync*, scanAsync, reduceAsync, distinctUntilChangedWith"
+    },
+    {
+      "area": "dependencies",
+      "checked_at": "2026-12-25",
+      "result": "#525 ignore-rule name mismatch, #524 format check fails, #516 green; reported in Monthly Activity 2026-12",
+      "follow_up": null
+    }
+  ],
   "completed_actions": [],
-  "priorities": []
+  "priorities": [
+    {
+      "task": 2,
+      "item": "Implement #466 ValueAsync variants",
+      "note": "Only if maintainer confirms scope"
+    },
+    {
+      "task": 7,
+      "item": "Monthly Activity 2026-12",
+      "note": "Issue already created this month; update it, do not recreate"
+    }
+  ]
 }
