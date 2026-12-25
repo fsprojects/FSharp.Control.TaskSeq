@@ -160,6 +160,18 @@ let parsed : TaskSeq<int> =
 
 (**
 
+`TaskSeq.chooseV` and `TaskSeq.chooseVAsync` work the same way with `ValueOption`, which avoids
+allocating an option for each kept element:
+
+*)
+
+let nonEmptyV : TaskSeq<string> =
+    strings
+    |> TaskSeq.chooseV (fun s ->
+        if s.Length > 0 then ValueSome s else ValueNone)
+
+(**
+
 ---
 
 ## collect and collectSeq
