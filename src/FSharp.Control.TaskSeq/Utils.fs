@@ -1,6 +1,7 @@
 namespace FSharp.Control
 
 open System
+open System.Runtime.ExceptionServices
 open System.Threading.Tasks
 
 [<AutoOpen>]
@@ -33,12 +34,25 @@ module ValueTask =
     [<Obsolete "From version 0.4.0 onward, 'ValueTask.ofIValueTaskSource' is deprecated in favor of 'ValueTask.ofSource'. It will be removed in an upcoming release.">]
     let inline ofIValueTaskSource taskSource version = ofSource taskSource version
 
+// Async.AwaitTask always surfaces a task fault as AggregateException; unwrap it when there is only one inner exception.
+module internal AwaitTask =
+    let private rethrowSingle (computation: Async<'T>) : Async<'T> = async {
+        try
+            return! computation
+        with :? AggregateException as e when e.InnerExceptions.Count = 1 ->
+            ExceptionDispatchInfo.Capture(e.InnerExceptions[0]).Throw()
+            return Unchecked.defaultof<'T>
+    }
+
+    let ofTask (task: Task<'T>) = Async.AwaitTask task |> rethrowSingle
+    let ofUnitTask (task: Task) : Async<unit> = Async.AwaitTask task |> rethrowSingle
+
 module Task =
     let inline fromResult (value: 'U) : Task<'U> = Task.FromResult value
     let inline ofAsync (async: Async<'T>) = task { return! async }
     let inline ofTask (task': Task) = task { do! task' }
     let inline apply (func: _ -> _) = func >> Task.FromResult
-    let inline toAsync (task: Task<'T>) = Async.AwaitTask task
+    let toAsync (task: Task<'T>) = AwaitTask.ofTask task
     let inline toValueTask (task: Task<'T>) = ValueTask<'T> task
     let inline ofValueTask (valueTask: ValueTask<'T>) = task { return! valueTask }
 
@@ -61,8 +75,8 @@ module Task =
     }
 
 module Async =
-    let inline ofTask (task: Task<'T>) = Async.AwaitTask task
-    let inline ofUnitTask (task: Task) = Async.AwaitTask task
+    let ofTask (task: Task<'T>) = AwaitTask.ofTask task
+    let ofUnitTask (task: Task) = AwaitTask.ofUnitTask task
     let inline toTask (async: Async<'T>) = task { return! async }
 
     let inline ignore (async: Async<'T>) = Async.Ignore async
