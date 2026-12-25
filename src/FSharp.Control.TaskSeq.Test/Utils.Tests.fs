@@ -257,3 +257,48 @@ module TaskMap =
         let! v = result
         v |> should equal 42
     }
+
+
+module AwaitTaskExceptions =
+    let private faulted () : Task<int> = Task.FromException<int>(InvalidOperationException "boom")
+
+    let private catchAsync (computation: Async<_>) =
+        computation
+        |> Async.Ignore
+        |> Async.Catch
+        |> Async.RunSynchronously
+        |> function
+            | Choice2Of2 e -> e
+            | Choice1Of2() -> failwith "expected an exception"
+
+    [<Fact>]
+    let ``Async.ofTask raises the original exception`` () =
+        Async.ofTask (faulted ())
+        |> catchAsync
+        |> should be ofExactType<InvalidOperationException>
+
+    [<Fact>]
+    let ``Async.ofUnitTask raises the original exception`` () =
+        Async.ofUnitTask (faulted ())
+        |> catchAsync
+        |> should be ofExactType<InvalidOperationException>
+
+    [<Fact>]
+    let ``Task.toAsync raises the original exception`` () =
+        Task.toAsync (faulted ())
+        |> catchAsync
+        |> should be ofExactType<InvalidOperationException>
+
+    [<Fact>]
+    let ``Async.ofTask keeps AggregateException when the task has multiple exceptions`` () =
+        let both = Task.WhenAll [| faulted () :> Task; faulted () :> Task |]
+
+        Async.ofUnitTask both
+        |> catchAsync
+        |> should be ofExactType<AggregateException>
+
+    [<Fact>]
+    let ``Async.ofTask returns the result of a successful task`` () =
+        Async.ofTask (Task.FromResult 42)
+        |> Async.RunSynchronously
+        |> should equal 42

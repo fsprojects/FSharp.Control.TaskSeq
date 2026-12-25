@@ -64,8 +64,8 @@ module Task =
     /// Convert a plain function into a task-returning function
     val inline apply: func: ('a -> 'b) -> ('a -> Task<'b>)
 
-    /// Convert a Task<'T> into an Async<'T>
-    val inline toAsync: task: Task<'T> -> Async<'T>
+    /// Convert a Task<'T> into an Async<'T>. A fault with a single exception is raised without an AggregateException wrapper.
+    val toAsync: task: Task<'T> -> Async<'T>
 
     /// Convert a Task<'T> into a ValueTask<'T>
     val inline toValueTask: task: Task<'T> -> ValueTask<'T>
@@ -87,11 +87,11 @@ module Task =
 
 module Async =
 
-    /// Convert an Task<'T> into an Async<'T>
-    val inline ofTask: task: Task<'T> -> Async<'T>
+    /// Convert an Task<'T> into an Async<'T>. A fault with a single exception is raised without an AggregateException wrapper.
+    val ofTask: task: Task<'T> -> Async<'T>
 
-    /// Convert a non-generic Task into an Async<unit>
-    val inline ofUnitTask: task: Task -> Async<unit>
+    /// Convert a non-generic Task into an Async<unit>. A fault with a single exception is raised without an AggregateException wrapper.
+    val ofUnitTask: task: Task -> Async<unit>
 
     /// Starts the `Async<'T>` computation, returning the associated `Task<'T>`
     val inline toTask: async: Async<'T> -> Task<'T>
