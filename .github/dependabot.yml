@@ -4,7 +4,7 @@ updates:
   - dependency-name: "*"
     update-types:
     - version-update:semver-patch
-  - dependency-name: "github/gh-aw-actions" # Managed by gh aw compile. Version-locked to the gh-aw compiler; do not bump.
+  - dependency-name: "github/gh-aw-actions*" # Managed by gh aw compile. Version-locked to the gh-aw compiler; do not bump.
   open-pull-requests-limit: 10
   package-ecosystem: github-actions
   schedule:
