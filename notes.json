@@ -15,7 +15,7 @@
   "fixes": [
     {
       "issue": 141,
-      "pr": null,
+      "pr": 526,
       "branch": "repo-assist/fix-issue-141-async-oftask-exceptions",
       "status": "open",
       "updated_at": "2026-12-25",
@@ -31,9 +31,15 @@
     },
     {
       "area": "dependencies",
-      "checked_at": "2026-12-25",
-      "result": "#525 ignore-rule name mismatch, #524 format check fails, #516 green; reported in Monthly Activity 2026-12",
+      "checked_at": "2027-01-01",
+      "result": "Opened draft PR for gh-aw-actions* ignore rule; #530, #533, #516 open",
       "follow_up": null
+    },
+    {
+      "area": "release",
+      "checked_at": "2027-01-01",
+      "result": "Opened draft 1.2.0 release PR (branch repo-assist/release-1.2.0-20270101); 5452 tests passed",
+      "follow_up": "If #506/#526 merge first, move their notes into 1.2.0"
     }
   ],
   "completed_actions": [],
@@ -45,8 +51,8 @@
     },
     {
       "task": 7,
-      "item": "Monthly Activity 2026-12",
-      "note": "Issue already created this month; update it, do not recreate"
+      "item": "Monthly Activity 2027-01",
+      "note": "Created 2027-01-01; update it, do not recreate"
     }
   ]
 }
